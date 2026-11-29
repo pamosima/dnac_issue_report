@@ -10,3 +10,6 @@ test-results/
 *.log
 .DS_Store
 dist-variant/
+
+# The repository root ignores lib/ (Python); this project keeps source modules in src/lib.
+!src/lib/
