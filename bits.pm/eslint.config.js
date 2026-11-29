@@ -7,6 +7,7 @@ export default [
   {
     ignores: [
       'dist/',
+      'dist-variant/',
       '.astro/',
       '.wrangler/',
       'node_modules/',

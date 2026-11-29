@@ -11,15 +11,15 @@ This project lives in the `bits.pm/` folder of the repository because the reposi
 
 ## Stack
 
-| Concern | Choice |
-|---|---|
-| Framework | Astro 7, `output: 'static'`, TypeScript strict (`astro/tsconfigs/strictest`) |
-| Styling | Tailwind CSS 4 (`@tailwindcss/vite`) on CSS custom properties, one `global.css` |
-| Content | Astro content collections (`src/content.config.ts`), Markdown for prose, YAML for data |
-| Fonts | Inter and JetBrains Mono, self-hosted (`public/fonts`, SIL OFL licences included) |
-| Tests | Vitest (unit), Playwright and axe (browser, accessibility, headers) |
-| Hosting | Cloudflare Workers Static Assets (`wrangler.jsonc`), `public/_headers` for security headers |
-| Newsletter | Substack, linked externally. No form, no subscriber data on this site |
+| Concern    | Choice                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| Framework  | Astro 7, `output: 'static'`, TypeScript strict (`astro/tsconfigs/strictest`)                |
+| Styling    | Tailwind CSS 4 (`@tailwindcss/vite`) on CSS custom properties, one `global.css`             |
+| Content    | Astro content collections (`src/content.config.ts`), Markdown for prose, YAML for data      |
+| Fonts      | Inter and JetBrains Mono, self-hosted (`public/fonts`, SIL OFL licences included)           |
+| Tests      | Vitest (unit), Playwright and axe (browser, accessibility, headers)                         |
+| Hosting    | Cloudflare Workers Static Assets (`wrangler.jsonc`), `public/_headers` for security headers |
+| Newsletter | Substack, linked externally. No form, no subscriber data on this site                       |
 
 Node is pinned in `.nvmrc` (`22.23.4`, the minimum Astro 7 supports). Dependencies are locked in `package-lock.json`; always install with `npm ci`.
 
@@ -31,21 +31,21 @@ npm ci
 npm run dev        # http://localhost:4321
 ```
 
-| Script | Purpose |
-|---|---|
-| `npm run dev` | Astro dev server |
-| `npm run check` | `astro check`: TypeScript, Astro and content collection schemas |
-| `npm run lint` | ESLint and Prettier check |
-| `npm run format` | Prettier write |
-| `npm test` | Unit tests (schemas, draft filtering, dates, URLs, config, contrast, CSP hash, content integrity) |
-| `npm run build` | Production build into `dist/` (also refreshes the CSP hash, see below) |
-| `npm run preview` | Astro preview of `dist/` |
-| `npm run preview:workers` | `wrangler dev` serving `dist/` like Cloudflare does, including `_headers` and the 404 page |
-| `npm run test:e2e` | Browser tests against a fresh production build served by `wrangler dev` |
-| `npm run test:e2e:variants` | Browser tests for states the default build hides (draft review, confirmed newsletter) |
-| `npm run verify:links` | Checks every external URL in content and config is reachable |
-| `npm run brand:og` | Regenerates `public/brand/og-default.png` and `avatar.png` from the SVG sources |
-| `npm run deploy` | Build then `wrangler deploy`. **Do not run until the owner approves**; see [Deployment](#deployment-and-rollback) |
+| Script                      | Purpose                                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`               | Astro dev server                                                                                                  |
+| `npm run check`             | `astro check`: TypeScript, Astro and content collection schemas                                                   |
+| `npm run lint`              | ESLint and Prettier check                                                                                         |
+| `npm run format`            | Prettier write                                                                                                    |
+| `npm test`                  | Unit tests (schemas, draft filtering, dates, URLs, config, contrast, CSP hash, content integrity)                 |
+| `npm run build`             | Production build into `dist/` (also refreshes the CSP hash, see below)                                            |
+| `npm run preview`           | Astro preview of `dist/`                                                                                          |
+| `npm run preview:workers`   | `wrangler dev` serving `dist/` like Cloudflare does, including `_headers` and the 404 page                        |
+| `npm run test:e2e`          | Browser tests against a fresh production build served by `wrangler dev`                                           |
+| `npm run test:e2e:variants` | Browser tests for states the default build hides (draft review, confirmed newsletter)                             |
+| `npm run verify:links`      | Checks every external URL in content and config is reachable                                                      |
+| `npm run brand:og`          | Regenerates `public/brand/og-default.png` and `avatar.png` from the SVG sources                                   |
+| `npm run deploy`            | Build then `wrangler deploy`. **Do not run until the owner approves**; see [Deployment](#deployment-and-rollback) |
 
 Playwright needs a browser once: `npx playwright install chromium`.
 
@@ -84,11 +84,11 @@ Routes: `/`, `/insights/`, `/insights/[slug]/`, `/lab/`, `/lab/[slug]/`, `/code/
 
 Tokens live at the top of `src/styles/global.css` as CSS custom properties and are exposed to Tailwind through `@theme inline`, so utilities such as `bg-canvas`, `text-fg-2`, `text-muted`, `text-accent` and `border-divider` follow the active theme.
 
-* **Themes:** dark is the default; light and "system" are available from the header toggle. `src/scripts/theme-init.js` sets the theme before first paint, so there is no flash. The choice is stored in `localStorage` under `bits-theme`.
-* **Contrast:** `tests/unit/contrast.test.ts` reads the real tokens and asserts WCAG AA (4.5:1 text, 3:1 control borders) in both themes. Two tokens go beyond the specification: `--c-control` (borders of controls) and `--c-on-accent` (text on the accent colour).
-* **Typography:** Inter for text and display, JetBrains Mono for labels and code, fluid `clamp()` sizes, a 70ch reading width and a 1200px content width. Web fonts use `font-display: swap` with metric-matched fallbacks to limit layout shift.
-* **Brand:** the wordmark is an original geometric SVG (`Wordmark.astro`, `public/brand/`). The logo, favicon, avatar and Open Graph image are **provisional** and need owner approval.
-* **No** gradients, glass effects, animated backgrounds, stock imagery or hydrated framework islands. JavaScript is limited to one small bundle (menu, theme toggle, copy buttons).
+- **Themes:** dark is the default; light and "system" are available from the header toggle. `src/scripts/theme-init.js` sets the theme before first paint, so there is no flash. The choice is stored in `localStorage` under `bits-theme`.
+- **Contrast:** `tests/unit/contrast.test.ts` reads the real tokens and asserts WCAG AA (4.5:1 text, 3:1 control borders) in both themes. Two tokens go beyond the specification: `--c-control` (borders of controls) and `--c-on-accent` (text on the accent colour).
+- **Typography:** Inter for text and display, JetBrains Mono for labels and code, fluid `clamp()` sizes, a 70ch reading width and a 1200px content width. Web fonts use `font-display: swap` with metric-matched fallbacks to limit layout shift.
+- **Brand:** the wordmark is an original geometric SVG (`Wordmark.astro`, `public/brand/`). The logo, favicon, avatar and Open Graph image are **provisional** and need owner approval.
+- **No** gradients, glass effects, animated backgrounds, stock imagery or hydrated framework islands. JavaScript is limited to one small bundle (menu, theme toggle, copy buttons).
 
 ## Editing content
 
@@ -101,8 +101,8 @@ All public content is version-controlled and validated at build time against `sr
 title: 'Title'
 slug: url-slug
 summary: 'One or two sentences.'
-kind: insights            # articles only: insights | code | talks | weekly
-status: draft             # draft | published
+kind: insights # articles only: insights | code | talks | weekly
+status: draft # draft | published
 # publishedAt: 2026-12-01 # required once status is published
 # updatedAt: 2026-12-15
 # cover: ./cover.webp
@@ -114,36 +114,36 @@ featured: false
 ---
 ```
 
-* `status: draft` content is **excluded from routes, the RSS feed, the sitemap and every index** in production builds. To publish, set `status: published` and `publishedAt`.
-* An entry with `externalUrl` is shown as an "External resource" card that links out. No local page is generated, so no thin duplicate of Substack content is indexed.
-* Distinct labels separate "Article on bits.pm" from "External resource".
-* To review drafts locally: `SHOW_DRAFTS=true npm run dev`. Such builds are marked, set `noindex`, and `robots.txt` disallows everything. **Never deploy a build made with `SHOW_DRAFTS`.**
-* Reading time is calculated from the actual text. A table of contents appears automatically for long articles.
-* Code blocks use class-based Prism highlighting (no inline styles, so the CSP stays strict) and get a copy button.
+- `status: draft` content is **excluded from routes, the RSS feed, the sitemap and every index** in production builds. To publish, set `status: published` and `publishedAt`.
+- An entry with `externalUrl` is shown as an "External resource" card that links out. No local page is generated, so no thin duplicate of Substack content is indexed.
+- Distinct labels separate "Article on bits.pm" from "External resource".
+- To review drafts locally: `SHOW_DRAFTS=true npm run dev`. Such builds are marked, set `noindex`, and `robots.txt` disallows everything. **Never deploy a build made with `SHOW_DRAFTS`.**
+- Reading time is calculated from the actual text. A table of contents appears automatically for long articles.
+- Code blocks use class-based Prism highlighting (no inline styles, so the CSP stays strict) and get a copy button.
 
 ### Talks, videos and projects (`src/content/talks|videos|projects`, YAML)
 
-* `talks`: `eventDate` accepts `YYYY`, `YYYY-MM` or `YYYY-MM-DD` so the UI never implies precision that is not known. `status` is `past`, `upcoming` or `unverified`.
-* `verified: false` plus a `note` shows that note under the record. Set `verified: true` (and drop the note) once the owner confirms the details.
-* `videos` link to talks by `talkId` and `projects` by `relatedTalkId`, so nothing is duplicated.
-* `projects`: GitHub repositories only; descriptions are the short ones from the specification, not scraped metadata.
+- `talks`: `eventDate` accepts `YYYY`, `YYYY-MM` or `YYYY-MM-DD` so the UI never implies precision that is not known. `status` is `past`, `upcoming` or `unverified`.
+- `verified: false` plus a `note` shows that note under the record. Set `verified: true` (and drop the note) once the owner confirms the details.
+- `videos` link to talks by `talkId` and `projects` by `relatedTalkId`, so nothing is duplicated.
+- `projects`: GitHub repositories only; descriptions are the short ones from the specification, not scraped metadata.
 
 ### Site configuration (`src/config/site.ts`)
 
-* **Brand strings** are fixed copy and covered by a unit test. Change them only deliberately.
-* **Profile links:** each has `status: 'confirmed' | 'unverified'`. Only confirmed links render anywhere (footer, About, JSON-LD `sameAs`). Flip `youtube-media` and `youtube-personal` to `confirmed` once the owner verifies the channels.
-* **Contact:** `contact.email` is `null`, so no mailbox is published. Set it once a mailbox or forwarding is confirmed (and configure SPF, DKIM and DMARC for the actual provider).
-* **Privacy:** `legal.privacyReviewed` is `false`, which shows a "draft, not reviewed" notice on `/privacy/`. Flip it after the owner has reviewed the text and adjust `privacyUpdated`.
+- **Brand strings** are fixed copy and covered by a unit test. Change them only deliberately.
+- **Profile links:** each has `status: 'confirmed' | 'unverified'`. Only confirmed links render anywhere (footer, About, JSON-LD `sameAs`). Flip `youtube-media` and `youtube-personal` to `confirmed` once the owner verifies the channels.
+- **Contact:** `contact.email` is `null`, so no mailbox is published. Set it once a mailbox or forwarding is confirmed (and configure SPF, DKIM and DMARC for the actual provider).
+- **Privacy:** `legal.privacyReviewed` is `false`, which shows a "draft, not reviewed" notice on `/privacy/`. Flip it after the owner has reviewed the text and adjust `privacyUpdated`.
 
 ## Configuring the publication, domain and email
 
-| Item | How |
-|---|---|
+| Item                     | How                                                                                                                                                                                                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Substack publication** | Create the publication (intended `https://bitsbypm.substack.com`, not assumed active). Set `SUBSTACK_BASE_URL` in the build environment. `/subscribe/` and the newsletter blocks then link to `<url>/subscribe`; until then they show "Newsletter coming soon" and collect nothing. |
-| **`notes.bits.pm`** | After the Substack account exists, connect the custom domain in the Substack dashboard and add the exact DNS record it supplies as **DNS-only (not proxied)** in Cloudflare. Then set `SUBSTACK_BASE_URL=https://notes.bits.pm`. |
-| **Search Console** | Add verification after launch. No token is included. |
-| **Analytics** | None. Enabling Cloudflare Web Analytics requires reviewing and updating `/privacy/` first. |
-| **Public email** | Set `contact.email` only after mailbox or forwarding is confirmed. |
+| **`notes.bits.pm`**      | After the Substack account exists, connect the custom domain in the Substack dashboard and add the exact DNS record it supplies as **DNS-only (not proxied)** in Cloudflare. Then set `SUBSTACK_BASE_URL=https://notes.bits.pm`.                                                    |
+| **Search Console**       | Add verification after launch. No token is included.                                                                                                                                                                                                                                |
+| **Analytics**            | None. Enabling Cloudflare Web Analytics requires reviewing and updating `/privacy/` first.                                                                                                                                                                                          |
+| **Public email**         | Set `contact.email` only after mailbox or forwarding is confirmed.                                                                                                                                                                                                                  |
 
 `.env.example` lists the three build-time variables (`SUBSTACK_BASE_URL`, `SITE_ENV`, `SHOW_DRAFTS`). They are public configuration only; this project needs no secrets.
 
@@ -172,14 +172,14 @@ npm run test:e2e && npm run test:e2e:variants
 
 What the browser suites cover:
 
-* every route: one `h1`, unique title, description, self-canonical, Open Graph image, no console errors or CSP violations;
-* desktop and mobile navigation, `aria-current`, skip link, Escape handling, no-JavaScript fallback, 404 page;
-* no horizontal overflow at 360, 390, 768, 1280 and 1920px in both themes;
-* axe (WCAG 2.2 AA plus best practices) on every page in both themes, and on the open mobile menu;
-* draft filtering: draft URLs return 404 and draft titles and slugs appear in no page, feed or sitemap;
-* honesty rules: no form or email input anywhere, no unconfirmed mailbox or social link, coming-soon newsletter state, then the confirmed state in the variant suite;
-* external links are HTTPS with `rel="noopener"` and an "external link" screen-reader hint; seed sources match the specification exactly; every internal link, image and in-page anchor resolves;
-* security headers, immutable asset caching, theme toggle, no theme flash, system preference, reduced motion.
+- every route: one `h1`, unique title, description, self-canonical, Open Graph image, no console errors or CSP violations;
+- desktop and mobile navigation, `aria-current`, skip link, Escape handling, no-JavaScript fallback, 404 page;
+- no horizontal overflow at 360, 390, 768, 1280 and 1920px in both themes;
+- axe (WCAG 2.2 AA plus best practices) on every page in both themes, and on the open mobile menu;
+- draft filtering: draft URLs return 404 and draft titles and slugs appear in no page, feed or sitemap;
+- honesty rules: no form or email input anywhere, no unconfirmed mailbox or social link, coming-soon newsletter state, then the confirmed state in the variant suite;
+- external links are HTTPS with `rel="noopener"` and an "external link" screen-reader hint; seed sources match the specification exactly; every internal link, image and in-page anchor resolves;
+- security headers, immutable asset caching, theme toggle, no theme flash, system preference, reduced motion.
 
 CI (`.github/workflows/bits-pm-ci.yml`, repository root) runs lint, check, unit tests, build and both browser suites on pull requests. It never deploys.
 
@@ -202,15 +202,15 @@ Local equivalent of the deployed behaviour: `npm run build && npm run preview:wo
 
 Blocking or needing confirmation before launch:
 
-* **Domain and DNS:** confirm registration and DNS access; approve the Cloudflare zone, redirects and DNSSEC plan.
-* **Substack:** confirm the publication URL and custom domain, then set `SUBSTACK_BASE_URL`.
-* **Social and media accounts:** `@bitsbypm` and `@pamosima` YouTube channels are configured as `unverified` and are not linked. Confirm ownership to enable them. Bluesky, X, Instagram, TikTok and Threads are not configured.
-* **Speaking history:** confirm exact titles, dates and links for CHNUG #2 (slide title), the Cisco DevNet session (event and date), Cisco Live Las Vegas 2026 (BRKOPS-2357 date). The Cisco Live London 2027 session (BRKOPS-2036) is shown as "Planned, not confirmed" with no registration link until the official listing is verified.
-* **Contact channel:** no mailbox is published. LinkedIn is the interim channel. Provide a confirmed address or forwarding to enable email.
-* **Privacy notice:** review wording (Swiss FADP and GDPR assessment is the owner's call) and flip `legal.privacyReviewed`.
-* **Assets:** approved portrait and stage photography (none used), final logo. The wordmark, favicon, avatar and Open Graph image are provisional.
-* **About copy:** confirm the biography and the footer independence statement.
-* **Publications:** a curated list of Cisco blog articles can be added after the owner confirms the URLs. None are included.
-* **Editorial backlog:** the six drafts are topic placeholders or outlines. Nothing is published, so Insights and Lab show explanatory empty states.
+- **Domain and DNS:** confirm registration and DNS access; approve the Cloudflare zone, redirects and DNSSEC plan.
+- **Substack:** confirm the publication URL and custom domain, then set `SUBSTACK_BASE_URL`.
+- **Social and media accounts:** `@bitsbypm` and `@pamosima` YouTube channels are configured as `unverified` and are not linked. Confirm ownership to enable them. Bluesky, X, Instagram, TikTok and Threads are not configured.
+- **Speaking history:** confirm exact titles, dates and links for CHNUG #2 (slide title), the Cisco DevNet session (event and date), Cisco Live Las Vegas 2026 (BRKOPS-2357 date). The Cisco Live London 2027 session (BRKOPS-2036) is shown as "Planned, not confirmed" with no registration link until the official listing is verified.
+- **Contact channel:** no mailbox is published. LinkedIn is the interim channel. Provide a confirmed address or forwarding to enable email.
+- **Privacy notice:** review wording (Swiss FADP and GDPR assessment is the owner's call) and flip `legal.privacyReviewed`.
+- **Assets:** approved portrait and stage photography (none used), final logo. The wordmark, favicon, avatar and Open Graph image are provisional.
+- **About copy:** confirm the biography and the footer independence statement.
+- **Publications:** a curated list of Cisco blog articles can be added after the owner confirms the URLs. None are included.
+- **Editorial backlog:** the six drafts are topic placeholders or outlines. Nothing is published, so Insights and Lab show explanatory empty states.
 
 Planned for Phase 2: resilient Substack feed adapter with offline fallback, optional GitHub metadata, optional consent-gated YouTube embeds (the `embedId` field is reserved), Lighthouse and Core Web Vitals measurements on a preview deployment, and a published-article RSS test once real articles exist.
