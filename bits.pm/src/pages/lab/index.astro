@@ -27,7 +27,7 @@ const project = (await getProjects()).find((item) => item.data.id === 'brkops-23
       <ul class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {labs.map((entry) => (
           <li>
-            <LabCard entry={entry} />
+            <LabCard entry={entry} as="h2" />
           </li>
         ))}
       </ul>

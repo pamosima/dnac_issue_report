@@ -28,13 +28,14 @@ const talkTitle = (id: string | undefined) => talks.find((talk) => talk.data.id 
         const talk = talkTitle(project.data.relatedTalkId);
         return (
           <li>
-            <ProjectCard project={project} />
-            {talk && (
-              <p class="mt-3 text-sm text-muted">
-                Companion to {talk.event}
-                {talk.sessionId ? `, ${talk.sessionId}` : ''}.
-              </p>
-            )}
+            <ProjectCard project={project} as="h2">
+              {talk && (
+                <p class="mt-2 text-sm text-muted">
+                  Companion to {talk.event}
+                  {talk.sessionId ? `, ${talk.sessionId}` : ''}.
+                </p>
+              )}
+            </ProjectCard>
           </li>
         );
       })}

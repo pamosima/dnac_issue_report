@@ -44,9 +44,12 @@ const { title, description, ...seo } = Astro.props;
       Skip to content
     </a>
     {includeDrafts && (
-      <p class="bg-accent px-4 py-2 text-center text-sm font-semibold text-on-accent">
+      <section
+        aria-label="Draft review notice"
+        class="bg-accent px-4 py-2 text-center text-sm font-semibold text-on-accent"
+      >
         Draft review build. Unpublished content is visible. Do not deploy.
-      </p>
+      </section>
     )}
     <SiteHeader />
     <main id="main" class="flex-1">

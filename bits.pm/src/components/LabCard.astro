@@ -3,10 +3,11 @@ import type { Lab } from '../lib/content';
 import ArticleCard from './ArticleCard.astro';
 
 interface Props {
+  as?: 'h2' | 'h3';
   entry: Lab;
   featured?: boolean;
 }
-const { entry, featured = false } = Astro.props;
+const { entry, featured = false, as: heading = 'h3' } = Astro.props;
 ---
 
-<ArticleCard entry={entry} section="lab" featured={featured} />
+<ArticleCard entry={entry} section="lab" featured={featured} as={heading} />

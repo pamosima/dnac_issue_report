@@ -3,9 +3,10 @@ import { formatPartialDate } from '../lib/dates';
 import type { VideoEntry } from '../lib/content';
 
 interface Props {
+  as?: 'h2' | 'h3';
   video: VideoEntry;
 }
-const { video } = Astro.props;
+const { video, as: Heading = 'h3' } = Astro.props;
 const { data } = video;
 ---
 
@@ -15,17 +16,17 @@ const { data } = video;
       class="relative flex aspect-video items-center justify-center overflow-hidden border border-divider bg-surface transition-colors group-hover:border-accent"
       aria-hidden="true"
     >
-      <span class="absolute left-4 top-3 font-mono text-xs text-muted">bits.video</span>
+      <span class="absolute left-4 top-3 font-mono text-xs text-muted">bits.talks</span>
       <span class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-accent text-accent">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" focusable="false">
           <path d="M8 5.5v13l11-6.5z" />
         </svg>
       </span>
     </div>
-    <h3 class="mt-4 text-lg font-semibold leading-snug text-fg">
+    <Heading class="mt-4 text-lg font-semibold leading-snug text-fg">
       <span class="row-title">{data.title}</span>
-      <span class="sr-only"> (opens YouTube)</span>
-    </h3>
+      <span class="sr-only"> (external link to YouTube)</span>
+    </Heading>
   </a>
   <p class="mt-2 text-sm text-muted">
     {data.source}

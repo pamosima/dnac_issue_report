@@ -19,7 +19,8 @@
     "test:e2e": "playwright test",
     "deploy": "npm run build && wrangler deploy",
     "verify:links": "node scripts/verify-links.mjs",
-    "brand:og": "node scripts/generate-og.mjs"
+    "brand:og": "node scripts/generate-og.mjs",
+    "test:e2e:variants": "playwright test -c playwright.variants.config.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

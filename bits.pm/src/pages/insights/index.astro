@@ -28,7 +28,7 @@ const talks = (await getTalks()).filter(
       <ul class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {articles.map((entry) => (
           <li>
-            <ArticleCard entry={entry} section="insights" />
+            <ArticleCard entry={entry} section="insights" as="h2" />
           </li>
         ))}
       </ul>

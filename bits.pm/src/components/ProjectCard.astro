@@ -4,19 +4,21 @@ import ExternalLink from './ExternalLink.astro';
 import Tag from './Tag.astro';
 
 interface Props {
+  as?: 'h2' | 'h3';
   project: ProjectEntry;
 }
-const { project } = Astro.props;
+const { project, as: Heading = 'h3' } = Astro.props;
 const { data } = project;
 ---
 
 <article class="flex h-full flex-col border-t border-divider pt-5">
-  <h3 class="text-lg font-semibold leading-snug text-fg">
+  <Heading class="text-lg font-semibold leading-snug text-fg">
     <ExternalLink href={data.repositoryUrl} class="row-link">
       <span class="row-title">{data.name}</span>
     </ExternalLink>
-  </h3>
+  </Heading>
   <p class="mt-2 text-fg-2">{data.description}</p>
+  <slot />
   <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4">
     {data.topics.map((topic) => (
       <Tag>{topic}</Tag>
