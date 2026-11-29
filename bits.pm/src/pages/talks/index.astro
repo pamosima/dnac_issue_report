@@ -1,0 +1,45 @@
+---
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TalkList from '../../components/TalkList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTalks, getVideos } from '../../lib/content';
+
+const [talks, videos] = await Promise.all([getTalks(), getVideos()]);
+const planned = talks.filter((talk) => talk.data.status !== 'past');
+const past = talks.filter((talk) => talk.data.status === 'past');
+---
+
+<BaseLayout
+  title="Talks | bits.pm"
+  description="Speaking portfolio: conference sessions and community talks with slides, repositories and recordings."
+>
+  <PageHeader
+    eyebrow="bits.talks"
+    title="Talks"
+    lede="Conference sessions and community talks. Resources link to the original sources. Details that still need confirmation are marked as such."
+  />
+  <div class="container-page space-y-14">
+    {planned.length > 0 && (
+      <section aria-labelledby="planned-title">
+        <h2 id="planned-title" class="text-h2 font-semibold text-fg">
+          Planned
+        </h2>
+        <div class="mt-6">
+          <TalkList talks={planned} videos={videos} />
+        </div>
+      </section>
+    )}
+    <section aria-labelledby="past-title">
+      <h2 id="past-title" class="text-h2 font-semibold text-fg">
+        Past
+      </h2>
+      <div class="mt-6">
+        <TalkList talks={past} videos={videos} />
+      </div>
+    </section>
+  </div>
+  <div class="mt-20">
+    <NewsletterCTA />
+  </div>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import { brand, editorialLabels } from '../config/site';
+
+const index = [
+  { href: '/insights/', label: editorialLabels.insights, text: 'Trends and engineering opinions' },
+  { href: '/lab/', label: editorialLabels.lab, text: 'Experiments, results and limitations' },
+  { href: '/code/', label: editorialLabels.code, text: 'Open source and automation' },
+  { href: '/talks/', label: editorialLabels.talks, text: 'Presentations and conversations' },
+];
+---
+
+<section class="container-page pt-16 pb-16 sm:pt-24 sm:pb-24" aria-labelledby="hero-title">
+  <p class="eyebrow mb-8">{brand.signature}</p>
+  <h1 id="hero-title" class="text-display font-bold text-fg">
+    {brand.taglineLines[0]}
+    <span class="block text-fg-2">{brand.taglineLines[1]}</span>
+  </h1>
+
+  <div class="mt-12 grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-7">
+      <p class="max-w-xl text-lede text-fg-2">{brand.scope}</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href="/subscribe/" class="btn btn-primary w-full sm:w-auto">
+          Subscribe to bits
+        </a>
+        <a href="#latest" class="btn w-full sm:w-auto">
+          Explore content
+        </a>
+      </div>
+    </div>
+
+    <nav class="lg:col-span-5" aria-label="Sections">
+      <ul class="divide-y divide-divider border-y border-divider">
+        {index.map((item) => (
+          <li>
+            <a class="row-link flex items-baseline justify-between gap-4 py-4" href={item.href}>
+              <span class="row-title font-mono text-sm font-medium text-fg">{item.label}</span>
+              <span class="text-right text-sm text-muted">{item.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>

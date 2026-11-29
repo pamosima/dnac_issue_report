@@ -1,0 +1,65 @@
+---
+import { noindex as buildNoindex } from '../config/runtime';
+import { brand, SITE_URL } from '../config/site';
+import { canonicalUrl } from '../lib/urls';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedAt?: Date | undefined;
+  updatedAt?: Date | undefined;
+  noindex?: boolean;
+  jsonLd?: object[];
+  rssHref?: string | undefined;
+}
+
+const {
+  title,
+  description,
+  image = '/brand/og-default.png',
+  type = 'website',
+  publishedAt,
+  updatedAt,
+  noindex = false,
+  jsonLd = [],
+  rssHref,
+} = Astro.props;
+
+const canonical = canonicalUrl(Astro.url.pathname, SITE_URL);
+const imageUrl = new URL(image, SITE_URL).toString();
+const robots = buildNoindex || noindex ? 'noindex, nofollow' : undefined;
+const serialise = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{robots && <meta name="robots" content={robots} />}
+<meta property="og:site_name" content={brand.name} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${brand.name}: ${brand.tagline}`} />
+{publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
+{updatedAt && <meta property="article:modified_time" content={updatedAt.toISOString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+{rssHref && (
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title={`${brand.name} articles`}
+    href={rssHref}
+  />
+)}
+{jsonLd.map((data) => (
+  <script type="application/ld+json" set:html={serialise(data)} />
+))}

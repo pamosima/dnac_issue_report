@@ -1,0 +1,7 @@
+id: radkit-tools
+name: RADKit Tools
+description: Network automation tooling.
+repositoryUrl: https://github.com/pamosima/RADKit-tools
+topics: [Network automation, Tooling]
+featured: true
+order: 40

@@ -1,0 +1,64 @@
+---
+import ArticleCard from '../../components/ArticleCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles, getTalks } from '../../lib/content';
+import { eventWhen } from '../../lib/dates';
+
+const articles = await getArticles();
+const talks = (await getTalks()).filter(
+  (talk) => talk.data.status === 'past' && talk.data.links.length > 0,
+);
+---
+
+<BaseLayout
+  title="Insights | bits.pm"
+  description="Industry analysis and engineering perspectives on networking, automation and AI."
+>
+  <PageHeader
+    eyebrow="bits.insights"
+    title="Insights"
+    lede="Industry analysis and engineering perspectives: what is changing, what it means in operation, and where the assumptions break."
+  />
+  <section class="container-page" aria-label="Articles">
+    {articles.length > 0 ? (
+      <ul class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        {articles.map((entry) => (
+          <li>
+            <ArticleCard entry={entry} section="insights" />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <>
+        <EmptyState title="No articles published yet.">
+          <p>
+            The first articles are in preparation. Nothing is listed here until it is actually
+            published. These public resources cover the same topics in the meantime.
+          </p>
+        </EmptyState>
+        <h2 class="mt-14 text-h2 font-semibold text-fg">Related resources</h2>
+        <ul class="mt-6 divide-y divide-divider border-y border-divider">
+          {talks.map((talk) => (
+            <li class="py-5">
+              <p class="font-semibold text-fg">
+                <ExternalLink class="row-link" href={talk.data.links[0]!.url}>
+                  <span class="row-title">{talk.data.title}</span>
+                </ExternalLink>
+              </p>
+              <p class="mt-1 text-sm text-muted">
+                {eventWhen(talk.data.event, talk.data.eventDate)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+  <div class="mt-20">
+    <NewsletterCTA />
+  </div>
+</BaseLayout>

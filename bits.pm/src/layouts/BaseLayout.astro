@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/SEOHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { includeDrafts } from '../config/runtime';
+import themeInit from '../scripts/theme-init.js?raw';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedAt?: Date | undefined;
+  updatedAt?: Date | undefined;
+  noindex?: boolean;
+  jsonLd?: object[];
+  rssHref?: string | undefined;
+}
+
+const { title, description, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101820" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline set:html={themeInit.trim()} />
+    <SEOHead title={title} description={description} {...seo} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-fg">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    {includeDrafts && (
+      <p class="bg-accent px-4 py-2 text-center text-sm font-semibold text-on-accent">
+        Draft review build. Unpublished content is visible. Do not deploy.
+      </p>
+    )}
+    <SiteHeader />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import '../scripts/ui';
+    </script>
+  </body>
+</html>

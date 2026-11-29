@@ -1,0 +1,44 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { contact, getProfileLink } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const profile = getProfileLink(contact.preferredProfileId);
+const email = contact.email;
+---
+
+<BaseLayout
+  title="Contact | bits.pm"
+  description="Collaboration and speaking enquiries for Patrick Mosimann."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Collaboration and speaking enquiries"
+    lede="For collaboration, speaking and technical conversations."
+  />
+  <div class="container-page">
+    <div class="prose-bits">
+      {email ? (
+        <p>
+          Email: <a href={`mailto:${email}`}>{email}</a>
+        </p>
+      ) : profile ? (
+        <p>
+          The best way to reach me is a message on{' '}
+          <ExternalLink class="link" href={profile.url}>
+            {profile.label}
+          </ExternalLink>
+          . Please mention what you have in mind and, for speaking enquiries, the event, date and
+          format.
+        </p>
+      ) : (
+        <p>A public contact channel has not been configured yet.</p>
+      )}
+      <p>
+        This site has no contact form and does not store messages. Source code and examples are
+        available on <a href="/code/">the code page</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

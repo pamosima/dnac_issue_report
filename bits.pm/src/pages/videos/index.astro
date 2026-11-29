@@ -1,0 +1,39 @@
+---
+import EmptyState from '../../components/EmptyState.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVideos } from '../../lib/content';
+
+const videos = await getVideos();
+---
+
+<BaseLayout
+  title="Videos | bits.pm"
+  description="Technical demonstrations and recorded talks, linked directly to YouTube."
+>
+  <PageHeader
+    eyebrow="bits.talks"
+    title="Videos"
+    lede="Recorded talks and demonstrations. Cards link directly to YouTube. Nothing is loaded from YouTube until you follow a link."
+  />
+  <section class="container-page" aria-label="Videos">
+    {videos.length > 0 ? (
+      <ul class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {videos.map((video) => (
+          <li>
+            <VideoCard video={video} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <EmptyState title="No videos listed yet.">
+        <p>Recordings will be added here once they are confirmed.</p>
+      </EmptyState>
+    )}
+  </section>
+  <div class="mt-20">
+    <NewsletterCTA />
+  </div>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  as?: 'h1' | 'h2';
+}
+const { id, eyebrow, title, href, linkLabel, as: Heading = 'h2' } = Astro.props;
+---
+
+<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+  <div>
+    {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+    <Heading id={id} class="text-h2 font-semibold text-fg">
+      {title}
+    </Heading>
+  </div>
+  {href && linkLabel && (
+    <a class="link inline-flex min-h-8 items-center text-sm font-medium" href={href}>
+      {linkLabel}
+      <span aria-hidden="true" class="ml-1">
+        &rarr;
+      </span>
+    </a>
+  )}
+</div>

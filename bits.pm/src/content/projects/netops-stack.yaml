@@ -1,0 +1,7 @@
+id: netops-stack
+name: NetOps Stack
+description: Open-source network automation and observability.
+repositoryUrl: https://github.com/pamosima/netops-stack
+topics: [Network automation, Observability, Open source]
+featured: true
+order: 20

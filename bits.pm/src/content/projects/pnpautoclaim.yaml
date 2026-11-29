@@ -1,0 +1,7 @@
+id: pnpautoclaim
+name: PnPAutoClaim
+description: Event-driven onboarding.
+repositoryUrl: https://github.com/pamosima/PnPAutoClaim
+topics: [Onboarding, Event-driven automation]
+featured: false
+order: 60

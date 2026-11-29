@@ -1,0 +1,7 @@
+id: network-mcp-docker-suite
+name: Network MCP Docker Suite
+description: MCP integrations and network operations.
+repositoryUrl: https://github.com/pamosima/network-mcp-docker-suite
+topics: [MCP, Network operations, Docker]
+featured: true
+order: 10

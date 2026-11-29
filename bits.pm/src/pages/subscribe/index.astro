@@ -1,0 +1,55 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { newsletter } from '../../config/runtime';
+import { brand, confirmedLinks } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const profiles = confirmedLinks((link) => link.footer);
+---
+
+<BaseLayout
+  title="Subscribe | bits.pm"
+  description="Engineering perspectives on networking, automation and AI, delivered to your inbox."
+>
+  <PageHeader
+    eyebrow="Newsletter"
+    title="Get the next bit."
+    lede="Engineering perspectives delivered to your inbox."
+  />
+  <div class="container-page">
+    <div class="prose-bits">
+      <p>{brand.scope}</p>
+      {newsletter.status === 'live' ? (
+        <>
+          <p>
+            Subscriptions and email delivery are handled by Substack. bits.pm does not collect or
+            store email addresses.
+          </p>
+          <p class="not-prose">
+            <ExternalLink href={newsletter.subscribeUrl} class="btn btn-primary">
+              Subscribe on Substack
+            </ExternalLink>
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Newsletter coming soon</h2>
+          <p>
+            The newsletter is not open yet, so there is nothing to sign up for. This site does not
+            collect email addresses and has no subscription form. This page will link to the
+            subscription page as soon as it is confirmed.
+          </p>
+          <p>In the meantime, you can follow the work here:</p>
+          <ul>
+            {profiles.map((link) => (
+              <li>
+                <ExternalLink href={link.url}>{link.label}</ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,15 @@
+id: ciscolive-las-vegas-2026-brkops-2357
+title: 'From NetDevOps to AI-Assisted Operations: Bridging Code and Intelligence'
+event: Cisco Live Las Vegas 2026
+eventDate: '2026'
+status: past
+location: Las Vegas
+sessionId: BRKOPS-2357
+speakers:
+  - Patrick Mosimann
+links:
+  - type: repository
+    label: Session resources on GitHub
+    url: https://github.com/pamosima/BRKOPS-2357
+verified: false
+note: Exact session date to be confirmed against the official listing.

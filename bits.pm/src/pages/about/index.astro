@@ -1,0 +1,98 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { brand, confirmedLinks, SITE_URL } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const links = confirmedLinks();
+const expertise = [
+  'Enterprise networking',
+  'Network automation',
+  'Network as Code',
+  'AI-assisted operations',
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: brand.author,
+    url: `${SITE_URL}/about/`,
+    sameAs: links.map((link) => link.url),
+  },
+];
+---
+
+<BaseLayout
+  title="About Patrick Mosimann | bits.pm"
+  description="Patrick Mosimann builds, automates and troubleshoots enterprise networks, and explores how AI can make them easier and safer to operate."
+  jsonLd={jsonLd}
+>
+  <PageHeader eyebrow={brand.signature} title="About Patrick Mosimann" />
+  <div class="container-page grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="prose-bits">
+        <p class="text-lede text-fg">
+          I build, automate and troubleshoot enterprise networks. Increasingly, I explore how AI can
+          make those networks easier and safer to operate.
+        </p>
+        <p>
+          As a Solutions Engineer at Cisco Switzerland, Cisco Live Distinguished Speaker,
+          open-source developer and mentor, I enjoy turning complex technical concepts into
+          practical solutions and sharing what I learn along the way.
+        </p>
+        <p>
+          bits.pm is my independent space to explore networking, automation, AI and the technology
+          shaping our future. Beyond the headlines. Inside the technology.
+        </p>
+      </div>
+      <p class="mt-8 max-w-[70ch] text-sm text-muted">{brand.disclosure}</p>
+    </div>
+
+    <aside class="space-y-12 lg:col-span-4 lg:col-start-9" aria-label="Expertise and links">
+      <section aria-labelledby="expertise-title">
+        <h2 id="expertise-title" class="eyebrow mb-4">
+          Expertise
+        </h2>
+        <ul class="divide-y divide-divider border-y border-divider">
+          {expertise.map((item) => (
+            <li class="py-3 text-fg">{item}</li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="links-title">
+        <h2 id="links-title" class="eyebrow mb-4">
+          Professional links
+        </h2>
+        <ul class="space-y-1">
+          {links.map((link) => (
+            <li>
+              <ExternalLink class="link inline-flex min-h-8 items-center" href={link.url}>
+                {link.label}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="speaking-title">
+        <h2 id="speaking-title" class="eyebrow mb-4">
+          Speaking
+        </h2>
+        <p class="text-fg-2">
+          Past and planned sessions are listed on the{' '}
+          <a class="link" href="/talks/">
+            talks page
+          </a>
+          . Speaking enquiries are welcome through the{' '}
+          <a class="link" href="/contact/">
+            contact page
+          </a>
+          .
+        </p>
+      </section>
+    </aside>
+  </div>
+  <div class="mt-20">
+    <NewsletterCTA />
+  </div>
+</BaseLayout>

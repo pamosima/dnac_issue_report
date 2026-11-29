@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['inline-block font-mono text-xs tracking-wide text-muted', className]}>
+  <slot />
+</span>

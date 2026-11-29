@@ -1,0 +1,7 @@
+id: meraki-ansible-plugin
+name: Meraki Ansible Plugin
+description: Inventory and automation integration.
+repositoryUrl: https://github.com/pamosima/meraki-ansible-plugin
+topics: [Ansible, Inventory, Automation]
+featured: false
+order: 50

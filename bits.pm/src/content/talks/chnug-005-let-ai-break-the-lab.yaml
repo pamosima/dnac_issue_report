@@ -1,0 +1,13 @@
+id: chnug-005-let-ai-break-the-lab
+title: 'Let AI Break the Lab: Network as Code in the Real World'
+event: 'CHNUG #5'
+eventDate: '2026-11-12'
+status: past
+speakers:
+  - Patrick Mosimann
+  - Dawid Bednarczyk
+links:
+  - type: slides
+    label: Slides (PDF)
+    url: https://chnug.ch/chnug005/slides/chnug005-02-let-ai-break-the-lab-network-as-code-in-the-real-world.pdf
+verified: true

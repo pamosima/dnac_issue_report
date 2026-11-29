@@ -1,0 +1,8 @@
+id: brkops-2357
+name: BRKOPS-2357
+description: Practical conference resources.
+repositoryUrl: https://github.com/pamosima/BRKOPS-2357
+topics: [Cisco Live, Conference resources]
+relatedTalkId: ciscolive-las-vegas-2026-brkops-2357
+featured: true
+order: 30

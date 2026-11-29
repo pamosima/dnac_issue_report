@@ -1,0 +1,37 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  { href: '/insights/', label: 'Insights' },
+  { href: '/lab/', label: 'Lab' },
+  { href: '/code/', label: 'Code' },
+  { href: '/talks/', label: 'Talks' },
+  { href: '/videos/', label: 'Videos' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<BaseLayout title="Page not found | bits.pm" description="This page does not exist." noindex>
+  <PageHeader
+    eyebrow="404"
+    title="This page could not be found."
+    lede="The address may be mistyped, or the page may have moved. These sections are a good place to continue."
+  />
+  <div class="container-page">
+    <ul class="flex flex-wrap gap-3">
+      <li>
+        <a class="btn btn-primary" href="/">
+          Home
+        </a>
+      </li>
+      {links.map((link) => (
+        <li>
+          <a class="btn" href={link.href}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

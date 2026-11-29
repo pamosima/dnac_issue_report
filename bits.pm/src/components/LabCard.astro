@@ -1,0 +1,12 @@
+---
+import type { Lab } from '../lib/content';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  entry: Lab;
+  featured?: boolean;
+}
+const { entry, featured = false } = Astro.props;
+---
+
+<ArticleCard entry={entry} section="lab" featured={featured} />

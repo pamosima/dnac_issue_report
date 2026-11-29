@@ -1,0 +1,74 @@
+---
+import EmptyState from '../../components/EmptyState.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import LabCard from '../../components/LabCard.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLabs, getProjects, getTalks } from '../../lib/content';
+import { eventWhen } from '../../lib/dates';
+
+const labs = await getLabs();
+const talk = (await getTalks()).find((item) => item.data.id === 'chnug-005-let-ai-break-the-lab');
+const project = (await getProjects()).find((item) => item.data.id === 'brkops-2357');
+---
+
+<BaseLayout
+  title="Lab | bits.pm"
+  description="Technical experiments, demos and lessons learned: the question, the setup, the result and the limitations."
+>
+  <PageHeader
+    eyebrow="bits.lab"
+    title="Lab"
+    lede="Practical experiments with their results and their limits. Each note states the question, the setup, what happened and what it does not prove."
+  />
+  <section class="container-page" aria-label="Lab notes">
+    {labs.length > 0 ? (
+      <ul class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        {labs.map((entry) => (
+          <li>
+            <LabCard entry={entry} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <>
+        <EmptyState title="No lab notes published yet.">
+          <p>
+            The first notes are in preparation. In the meantime, the public material from recent
+            sessions shows the kind of work that will be written up here.
+          </p>
+        </EmptyState>
+        <ul class="mt-10 grid gap-10 md:grid-cols-2">
+          {talk && (
+            <li class="border-t border-divider pt-6">
+              <p class="eyebrow mb-4">bits.talks</p>
+              <h2 class="text-xl font-semibold leading-snug text-fg">
+                <ExternalLink class="row-link" href={talk.data.links[0]!.url}>
+                  <span class="row-title">{talk.data.title}</span>
+                </ExternalLink>
+              </h2>
+              <p class="mt-3 text-sm text-muted">
+                {eventWhen(talk.data.event, talk.data.eventDate)}
+              </p>
+            </li>
+          )}
+          {project && (
+            <li class="border-t border-divider pt-6">
+              <p class="eyebrow mb-4">bits.code</p>
+              <h2 class="text-xl font-semibold leading-snug text-fg">
+                <ExternalLink class="row-link" href={project.data.repositoryUrl}>
+                  <span class="row-title">{project.data.name}</span>
+                </ExternalLink>
+              </h2>
+              <p class="mt-3 text-sm text-muted">{project.data.description}</p>
+            </li>
+          )}
+        </ul>
+      </>
+    )}
+  </section>
+  <div class="mt-20">
+    <NewsletterCTA />
+  </div>
+</BaseLayout>

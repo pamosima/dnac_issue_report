@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="border-y border-divider py-8 sm:py-10">
+  <h2 class="text-xl font-semibold text-fg">{title}</h2>
+  <div class="mt-3 max-w-2xl space-y-3 text-fg-2">
+    <slot />
+  </div>
+</div>

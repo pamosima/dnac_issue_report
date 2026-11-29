@@ -1,0 +1,80 @@
+---
+import { brand, confirmedLinks, contact, footerNav, getProfileLink } from '../config/site';
+import Wordmark from './Wordmark.astro';
+
+const profiles = confirmedLinks((link) => link.footer);
+const contactEmail = contact.email;
+const contactProfile = getProfileLink(contact.preferredProfileId);
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="mt-24 border-t border-divider">
+  <div class="container-page grid gap-12 py-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <Wordmark />
+      <p class="mt-5 font-medium text-fg">{brand.signature}</p>
+      <p class="mt-2 max-w-sm text-sm text-muted">{brand.disclosure}</p>
+    </div>
+
+    <nav class="md:col-span-4" aria-label="Footer">
+      <h2 class="eyebrow">Site</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
+        {footerNav.map((item) => (
+          <li>
+            <a
+              class="inline-flex min-h-8 items-center text-fg-2 hover:text-accent hover:underline"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="md:col-span-3">
+      <h2 class="eyebrow">Elsewhere</h2>
+      <ul class="mt-4 space-y-1 text-sm">
+        {profiles.map((link) => (
+          <li>
+            <a
+              class="inline-flex min-h-8 items-center text-fg-2 hover:text-accent hover:underline"
+              href={link.url}
+              rel="me noopener"
+            >
+              {link.label}
+              <span class="sr-only"> (external)</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          {contactEmail ? (
+            <a
+              class="inline-flex min-h-8 items-center text-fg-2 hover:text-accent hover:underline"
+              href={`mailto:${contactEmail}`}
+            >
+              Email
+            </a>
+          ) : (
+            <a
+              class="inline-flex min-h-8 items-center text-fg-2 hover:text-accent hover:underline"
+              href="/contact/"
+            >
+              {contactProfile ? `Contact via ${contactProfile.label}` : 'Contact'}
+            </a>
+          )}
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-divider">
+    <div class="container-page flex flex-wrap justify-between gap-2 py-5 text-sm text-muted">
+      <p>&copy; {year} Patrick Mosimann</p>
+      <p>
+        <a class="hover:text-accent hover:underline" href="/privacy/">
+          Privacy
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,32 @@
+---
+import type { ProjectEntry } from '../lib/content';
+import ExternalLink from './ExternalLink.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  project: ProjectEntry;
+}
+const { project } = Astro.props;
+const { data } = project;
+---
+
+<article class="flex h-full flex-col border-t border-divider pt-5">
+  <h3 class="text-lg font-semibold leading-snug text-fg">
+    <ExternalLink href={data.repositoryUrl} class="row-link">
+      <span class="row-title">{data.name}</span>
+    </ExternalLink>
+  </h3>
+  <p class="mt-2 text-fg-2">{data.description}</p>
+  <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4">
+    {data.topics.map((topic) => (
+      <Tag>{topic}</Tag>
+    ))}
+  </div>
+  {data.documentationUrl && (
+    <p class="mt-3 text-sm">
+      <ExternalLink href={data.documentationUrl} class="link">
+        Documentation
+      </ExternalLink>
+    </p>
+  )}
+</article>

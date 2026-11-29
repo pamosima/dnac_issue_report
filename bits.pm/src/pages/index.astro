@@ -1,0 +1,212 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import EmptyState from '../components/EmptyState.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import LabCard from '../components/LabCard.astro';
+import NewsletterCTA from '../components/NewsletterCTA.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TalkList from '../components/TalkList.astro';
+import { brand, confirmedLinks, SITE_URL } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getArticles, getLabs, getProjects, getTalks, getVideos } from '../lib/content';
+import { eventWhen } from '../lib/dates';
+
+const [articles, labs, projects, talks, videos] = await Promise.all([
+  getArticles(),
+  getLabs(),
+  getProjects(),
+  getTalks(),
+  getVideos(),
+]);
+
+const [featured, ...rest] = articles;
+const supporting = rest.slice(0, 2);
+
+const resources = talks
+  .filter((talk) => talk.data.status === 'past' && talk.data.links.length > 0)
+  .slice(0, 3);
+const labResources = talks
+  .filter((talk) => talk.data.id === 'chnug-005-let-ai-break-the-lab')
+  .slice(0, 1);
+const featuredProjects = projects.filter((project) => project.data.featured).slice(0, 4);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: brand.name,
+    url: `${SITE_URL}/`,
+    description: `${brand.tagline} ${brand.scope}`,
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: brand.author,
+    url: `${SITE_URL}/about/`,
+    sameAs: confirmedLinks().map((link) => link.url),
+  },
+];
+---
+
+<BaseLayout
+  title={`${brand.name} | ${brand.tagline}`}
+  description={`${brand.tagline} ${brand.scope}`}
+  jsonLd={jsonLd}
+>
+  <EditorialHero />
+
+  <section
+    id="latest"
+    class="container-page scroll-mt-8 py-16 sm:py-20"
+    aria-labelledby="latest-title"
+  >
+    <SectionHeading
+      id="latest-title"
+      eyebrow="bits.insights"
+      title="Latest insights"
+      href="/insights/"
+      linkLabel="All insights"
+    />
+    <div class="mt-8">
+      {featured ? (
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class={supporting.length ? 'lg:col-span-7' : 'lg:col-span-12'}>
+            <ArticleCard entry={featured} section="insights" featured />
+          </div>
+          {supporting.length > 0 && (
+            <div class="grid gap-10 lg:col-span-5">
+              {supporting.map((entry) => (
+                <ArticleCard entry={entry} section="insights" />
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <EmptyState title="The first articles are in preparation.">
+            <p>
+              Original articles will appear here once they are published. Until then, these public
+              resources cover the same ground.
+            </p>
+          </EmptyState>
+          <ul class="mt-10 grid gap-10 md:grid-cols-3">
+            {resources.map((talk) => {
+              const link = talk.data.links[0]!;
+              return (
+                <li class="border-t border-divider pt-6">
+                  <p class="eyebrow mb-4">bits.talks</p>
+                  <h3 class="text-xl font-semibold leading-snug text-fg">
+                    <ExternalLink class="row-link" href={link.url}>
+                      <span class="row-title">{talk.data.title}</span>
+                    </ExternalLink>
+                  </h3>
+                  <p class="mt-3 text-sm text-muted">
+                    {eventWhen(talk.data.event, talk.data.eventDate)}
+                  </p>
+                  <p class="mt-2 text-sm">
+                    <span class="status-tag">External resource</span>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+
+  <div class="container-page grid gap-16 py-16 sm:py-20 lg:grid-cols-2 lg:gap-14">
+    <section aria-labelledby="lab-title">
+      <SectionHeading
+        id="lab-title"
+        eyebrow="bits.lab"
+        title="From the lab"
+        href="/lab/"
+        linkLabel="Open the lab"
+      />
+      <div class="mt-8">
+        {labs.length > 0 ? (
+          <div class="grid gap-8">
+            {labs.slice(0, 2).map((entry) => (
+              <LabCard entry={entry} />
+            ))}
+          </div>
+        ) : (
+          <>
+            <p class="max-w-xl text-fg-2">
+              Lab notes with a question, setup, result and limitations are in preparation. The
+              public session behind this work is available now.
+            </p>
+            <ul class="mt-6 border-t border-divider">
+              {labResources.map((talk) => (
+                <li class="border-b border-divider py-5">
+                  <p class="font-semibold text-fg">
+                    <ExternalLink class="row-link" href={talk.data.links[0]!.url}>
+                      <span class="row-title">{talk.data.title}</span>
+                    </ExternalLink>
+                  </p>
+                  <p class="mt-1 text-sm text-muted">
+                    {eventWhen(talk.data.event, talk.data.eventDate)}, with{' '}
+                    {talk.data.speakers.filter((s) => s !== brand.author).join(', ')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </section>
+
+    <section aria-labelledby="code-title">
+      <SectionHeading
+        id="code-title"
+        eyebrow="bits.code"
+        title="Open source"
+        href="/code/"
+        linkLabel="All projects"
+      />
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="container-page py-16 sm:py-20" aria-labelledby="talks-title">
+    <SectionHeading
+      id="talks-title"
+      eyebrow="bits.talks"
+      title="Talks & appearances"
+      href="/talks/"
+      linkLabel="All talks"
+    />
+    <div class="mt-8">
+      <TalkList talks={talks.slice(0, 4)} videos={videos} />
+    </div>
+  </section>
+
+  <NewsletterCTA />
+
+  <section class="container-page pt-16" aria-labelledby="about-teaser-title">
+    <h2 id="about-teaser-title" class="sr-only">
+      About the author
+    </h2>
+    <p class="max-w-2xl text-lg text-fg-2">
+      <a class="link font-medium" href="/about/">
+        About Patrick Mosimann
+      </a>
+      <span class="text-muted"> &middot; </span>
+      <a class="link" href="/contact/">
+        Contact
+      </a>
+      <span class="text-muted"> &middot; </span>
+      <a class="link" href="/privacy/">
+        Privacy
+      </a>
+    </p>
+  </section>
+</BaseLayout>

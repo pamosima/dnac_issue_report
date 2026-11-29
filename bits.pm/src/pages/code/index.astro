@@ -1,0 +1,55 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProfileLink } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, getTalks } from '../../lib/content';
+
+const projects = await getProjects();
+const talks = await getTalks();
+const github = getProfileLink('github');
+const talkTitle = (id: string | undefined) => talks.find((talk) => talk.data.id === id)?.data;
+---
+
+<BaseLayout
+  title="Code | bits.pm"
+  description="Open-source projects and repositories for network automation, observability and AI-assisted operations."
+>
+  <PageHeader
+    eyebrow="bits.code"
+    title="Code"
+    lede="Open-source projects for network automation, observability and AI-assisted operations. Each card links to the public repository."
+  />
+  <section class="container-page" aria-label="Projects">
+    <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => {
+        const talk = talkTitle(project.data.relatedTalkId);
+        return (
+          <li>
+            <ProjectCard project={project} />
+            {talk && (
+              <p class="mt-3 text-sm text-muted">
+                Companion to {talk.event}
+                {talk.sessionId ? `, ${talk.sessionId}` : ''}.
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+    {github && (
+      <p class="mt-12 text-fg-2">
+        More repositories are on{' '}
+        <ExternalLink class="link" href={github.url}>
+          GitHub
+        </ExternalLink>
+        .
+      </p>
+    )}
+  </section>
+  <div class="mt-20">
+    <NewsletterCTA />
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import { primaryNav } from '../config/site';
+import MobileNav from './MobileNav.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import Wordmark from './Wordmark.astro';
+
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) => pathname === href || pathname.startsWith(href);
+---
+
+<header class="relative z-40 border-b border-divider bg-canvas">
+  <div class="container-page flex min-h-16 items-center justify-between gap-4">
+    <Wordmark />
+    <div class="flex items-center gap-1 lg:gap-2">
+      <nav id="primary-nav" class="primary-nav lg:flex lg:items-center" aria-label="Primary">
+        <ul class="flex flex-col lg:flex-row lg:items-center">
+          {primaryNav.map((item) => (
+            <li>
+              <a
+                class="nav-link"
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="/subscribe/"
+          class="btn btn-primary mt-5 w-full lg:mt-0 lg:ml-3 lg:w-auto lg:min-h-10 lg:py-2"
+          aria-current={isCurrent('/subscribe/') ? 'page' : undefined}
+        >
+          Subscribe
+        </a>
+      </nav>
+      <ThemeToggle />
+      <MobileNav />
+    </div>
+  </div>
+</header>

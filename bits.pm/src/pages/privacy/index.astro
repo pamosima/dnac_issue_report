@@ -1,0 +1,88 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { legal } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy | bits.pm"
+  description="How bits.pm handles data: hosting, logs, outbound links, newsletter processing and contact."
+>
+  <PageHeader
+    eyebrow="Privacy"
+    title="Privacy notice"
+    lede={`Last updated ${legal.privacyUpdated}.`}
+  />
+  <div class="container-page">
+    {!legal.privacyReviewed && (
+      <p class="mb-10 max-w-[70ch] border border-control p-4 text-sm text-fg-2" role="note">
+        This notice is a draft that has not been reviewed yet. It describes the site as built and is
+        not legal advice.
+      </p>
+    )}
+    <div class="prose-bits">
+      <h2>Who is responsible</h2>
+      <p>
+        bits.pm is a personal, independent website by Patrick Mosimann. Use the
+        <a href="/contact/">contact page</a> for questions about this notice.
+      </p>
+
+      <h2>What this site does not do</h2>
+      <p>
+        There are no advertisements, tracking pixels, marketing cookies or analytics scripts. The
+        site has no accounts, no forms and no database. Fonts are served from this site, so no
+        request is sent to a font provider when you read a page.
+      </p>
+
+      <h2>Hosting and server logs</h2>
+      <p>
+        The site is served as static files through Cloudflare, which also provides DNS and
+        encryption. Like any web host, Cloudflare processes technical request data such as your IP
+        address, the requested URL and your browser type to deliver the site and keep it secure.
+      </p>
+
+      <h2>Your browser</h2>
+      <p>
+        If you pick a colour theme, the choice is stored in your browser's local storage under the
+        key <code>bits-theme</code>. It never leaves your device and can be removed by clearing the
+        site data.
+      </p>
+
+      <h2>Newsletter</h2>
+      <p>
+        Newsletter subscriptions and delivery are planned through Substack. bits.pm does not receive
+        or store email addresses. If you subscribe, Substack processes your address under its own
+        terms and privacy policy.
+      </p>
+
+      <h2>Outbound links</h2>
+      <p>
+        Pages link to services such as GitHub, LinkedIn, YouTube, Credly, Substack and conference
+        websites. Once you follow a link, the operator of that site handles your data under its own
+        privacy policy. Videos are never embedded: a link opens YouTube only when you choose it.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Messages sent through a third-party platform, such as LinkedIn, are handled by that
+        platform. Messages are used only to reply to you.
+      </p>
+
+      <h2>Changes and your rights</h2>
+      <p>
+        If analytics or other third-party services are added later, this notice will be updated
+        first. You can ask about, correct or request deletion of any personal data held about you
+        through the contact page. Applicable Swiss and EU data protection rules are subject to
+        review by the site owner.
+      </p>
+      <p>
+        Cloudflare privacy policy:
+        <ExternalLink href="https://www.cloudflare.com/privacypolicy/">
+          cloudflare.com/privacypolicy
+        </ExternalLink>
+        .
+      </p>
+    </div>
+  </div>
+</BaseLayout>
